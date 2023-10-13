@@ -1,0 +1,28 @@
+import { Body, Controller, Post } from '@nestjs/common'
+import { BigpayService } from './bigpay.service'
+import { EncrptedDataDto } from './dto/request.dto'
+
+@Controller()
+export class BigpayController {
+  constructor(private readonly bigpayService: BigpayService) {}
+
+  @Post('/orders/load-info')
+  loadOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
+    return this.bigpayService.getOrderInfo(encrptedDataDto.data)
+  }
+
+  @Post('card/deposits/load-order-info')
+  loadCardOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
+    return this.bigpayService.getCardOrderInfo(encrptedDataDto.data)
+  }
+
+  @Post('card/deposits/create-order')
+  createCardOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
+    return this.bigpayService.createCardOrder(encrptedDataDto.data)
+  }
+  
+  @Post('virtual/deposits/load-order-info')
+  loadVirtualOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
+    return this.bigpayService.getVirtualOrderInfo(encrptedDataDto.data)
+  }
+}
