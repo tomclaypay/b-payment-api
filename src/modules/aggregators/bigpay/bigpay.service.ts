@@ -23,6 +23,9 @@ export class BigpayService implements OnModuleInit {
     this.privateKey = this.configService.get('PRIVATE_KEY')
     this.merchantIds = this.configService.get('MERCHANT_IDS').split(',')
     this.merchantUrls = this.configService.get('MERCHANT_URLS').split(',')
+    console.log(this.decryptKey, this.merchantIds, this.merchantUrls)
+
+    await this.getOrderInfo('U2FsdGVkX18PQKxPcVaKF98sNNVtAvQMaEvWat33gvU%3D')
   }
 
   async getOrderInfo(encryptedData: string) {
@@ -33,7 +36,7 @@ export class BigpayService implements OnModuleInit {
       )
         .toString(enc.Utf8)
         .split(',')
-      console.log(decryptedData)
+      console.log('decryptedData', decryptedData)
 
       const merchantId = decryptedData[0]
       const orderCode = decryptedData[1]
@@ -105,21 +108,24 @@ export class BigpayService implements OnModuleInit {
 
   async createCardOrder(encryptedData: string) {
     try {
-      console.log('encryptedData',encryptedData)
-      console.log('privateKey',this.privateKey)
-      const decryptedDataString = await rsaDecrypt(this.privateKey, encryptedData)
+      console.log('encryptedData', encryptedData)
+      console.log('privateKey', this.privateKey)
+      const decryptedDataString = await rsaDecrypt(
+        this.privateKey,
+        encryptedData
+      )
 
       const decryptedData = JSON.parse(decryptedDataString)
       console.log(decryptedData)
-      
-		  const hashId = decryptedData.hashId
-      const decryptedHashId = AES.decrypt( 
-         decodeURIComponent(hashId), 
-         this.decryptKey 
-       ) 
-         .toString(enc.Utf8) 
-         .split(',') 
-  
+
+      const hashId = decryptedData.hashId
+      const decryptedHashId = AES.decrypt(
+        decodeURIComponent(hashId),
+        this.decryptKey
+      )
+        .toString(enc.Utf8)
+        .split(',')
+
       const merchantId = decryptedHashId[0]
       const orderCode = decryptedHashId[1]
       const paymentMethodCode = decryptedData.paymentMethodCode
@@ -145,7 +151,7 @@ export class BigpayService implements OnModuleInit {
         address
       }
       console.log(bodyData)
-      
+
       const resData = await fetch(url, {
         method: 'POST',
         headers: {
@@ -161,7 +167,7 @@ export class BigpayService implements OnModuleInit {
       throw error
     }
   }
-  
+
   async getVirtualOrderInfo(encryptedData: string) {
     try {
       const decryptedData = AES.decrypt(
