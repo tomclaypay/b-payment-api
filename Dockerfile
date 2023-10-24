@@ -8,11 +8,10 @@ COPY ./src ./src
 COPY ./nest-cli.json .
 COPY ./tsconfig.build.json .
 COPY ./tsconfig.json .
-COPY package.json .
 
-RUN npm i
+RUN yarn
 
-RUN npm run build
+RUN yarn run build
 
 # Run
 CMD ["node", "dist/main"]
