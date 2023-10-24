@@ -6,7 +6,7 @@ import { EncrptedDataDto } from './dto/request.dto'
 export class BigpayController {
   constructor(private readonly bigpayService: BigpayService) {}
 
-  @Post('/orders/load-info')
+  @Post('bank/deposits/load-order-info')
   loadOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
     return this.bigpayService.getOrderInfo(encrptedDataDto.data)
   }
@@ -20,7 +20,7 @@ export class BigpayController {
   createCardOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
     return this.bigpayService.createCardOrder(encrptedDataDto.data)
   }
-  
+
   @Post('virtual/deposits/load-order-info')
   loadVirtualOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
     return this.bigpayService.getVirtualOrderInfo(encrptedDataDto.data)
