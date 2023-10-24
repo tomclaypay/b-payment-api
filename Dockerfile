@@ -8,6 +8,7 @@ COPY ./src ./src
 COPY ./nest-cli.json .
 COPY ./tsconfig.build.json .
 COPY ./tsconfig.json .
+COPY package.json .
 
 RUN yarn
 
