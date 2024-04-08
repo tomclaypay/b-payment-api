@@ -25,7 +25,7 @@ export class BigpayService implements OnModuleInit {
     this.merchantUrls = this.configService.get('MERCHANT_URLS').split(',')
     console.log(this.decryptKey, this.merchantIds, this.merchantUrls)
 
-    await this.getOrderInfo('U2FsdGVkX18PQKxPcVaKF98sNNVtAvQMaEvWat33gvU%3D')
+    // await this.getOrderInfo('U2FsdGVkX18PQKxPcVaKF98sNNVtAvQMaEvWat33gvU%3D')
   }
 
   async getOrderInfo(encryptedData: string) {
@@ -184,7 +184,8 @@ export class BigpayService implements OnModuleInit {
       }
 
       const merchantIndex = this.merchantIds.indexOf(merchantId)
-      const url = `https://${this.merchantUrls[merchantIndex]}.ondigitalocean.app/internals/virtual/deposits/load-order-info`
+      // const url = `https://${this.merchantUrls[merchantIndex]}.ondigitalocean.app/internals/virtual/deposits/load-order-info`
+      const url = `http://localhost:8080/internals/virtual/deposits/load-order-info`
 
       const bodyData = {
         merchantId,
@@ -200,6 +201,45 @@ export class BigpayService implements OnModuleInit {
 
       const orderData = await resData.json()
       return orderData
+    } catch (error) {
+      console.log(error)
+      throw error
+    }
+  }
+
+  async getVirtualTransactionInfo(encryptedData: string) {
+    try {
+      const decryptedData = AES.decrypt(
+        decodeURIComponent(encryptedData),
+        this.decryptKey
+      )
+        .toString(enc.Utf8)
+        .split(',')
+      const merchantId = decryptedData[0]
+      const transactionId = decryptedData[1]
+
+      if (!this.merchantIds.includes(merchantId)) {
+        throw new HttpException('Not found', HttpStatus.NOT_FOUND)
+      }
+
+      const merchantIndex = this.merchantIds.indexOf(merchantId)
+      // const url = `https://${this.merchantUrls[merchantIndex]}.ondigitalocean.app/internals/virtual/virtual-transactions/load-order-info`
+      const url = `http://localhost:8080/internals/virtual/virtual-transactions/load-order-info`
+
+      const bodyData = {
+        merchantId,
+        transactionId
+      }
+      const resData = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bodyData)
+      })
+
+      const virtualTransactionData = await resData.json()
+      return virtualTransactionData
     } catch (error) {
       console.log(error)
       throw error

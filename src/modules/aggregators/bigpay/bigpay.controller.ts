@@ -25,4 +25,9 @@ export class BigpayController {
   loadVirtualOrderInfo(@Body() encrptedDataDto: EncrptedDataDto) {
     return this.bigpayService.getVirtualOrderInfo(encrptedDataDto.data)
   }
+
+  @Post('virtual-transaction/load-transaction-info')
+  loadVirtualTransactionInfo(@Body() encrptedDataDto: EncrptedDataDto) {
+    return this.bigpayService.getVirtualTransactionInfo(encrptedDataDto.data)
+  }
 }
