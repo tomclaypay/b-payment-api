@@ -47,10 +47,7 @@ export class BigpayService implements OnModuleInit {
 
       const merchantIndex = this.merchantIds.indexOf(merchantId)
       const merchantUrl = this.merchantUrls[merchantIndex]
-      let url = `https://${this.merchantUrls[merchantIndex]}.ondigitalocean.app/internals/orders/load-info`
-      if(merchantUrl.includes('onrender')) {
-       url = `https://${merchantUrl}/internals/orders/load-info`
-      }
+      let url = `https://${merchantUrl}.ondigitalocean.app/internals/orders/load-info`
 
       const bodyData = {
         merchantId,
@@ -199,7 +196,7 @@ export class BigpayService implements OnModuleInit {
       if(merchantUrl.includes('onrender')) {
        url = `https://${merchantUrl}/internals/virtual/deposits/load-order-info`
       }
-      
+
 
       const bodyData = {
         merchantId,
@@ -242,7 +239,7 @@ export class BigpayService implements OnModuleInit {
       if(merchantUrl.includes('onrender')) {
        url = `https://${merchantUrl}/internals/virtual/virtual-transactions/load-order-info`
       }
-      
+
 
       const bodyData = {
         merchantId,
