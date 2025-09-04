@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common'
+import { Body, Controller, Get, Post } from '@nestjs/common'
 import { BigpayService } from './bigpay.service'
 import { EncrptedDataDto } from './dto/request.dto'
 
@@ -33,5 +33,11 @@ export class BigpayController {
   @Post('virtual-transaction/load-transaction-info')
   loadVirtualTransactionInfo(@Body() encrptedDataDto: EncrptedDataDto) {
     return this.bigpayService.getVirtualTransactionInfo(encrptedDataDto.data)
+  }
+
+  // Health Check
+  @Get('health-check')
+  healthCheck() {
+    return 'OK'
   }
 }
